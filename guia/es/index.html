@@ -2,25 +2,26 @@
 
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motor Narrativo — Planifica vídeos con variedad</title>
 <meta name="description" content="Motor local en Python para crear planes narrativos, escenas y paquetes de prompts. Guía y ejemplos gratuitos.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-motor-videos-narrativos/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-motor-videos-narrativos/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-motor-videos-narrativos/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -51,7 +52,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -85,7 +86,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -103,14 +104,14 @@
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="brand" href="#top">🎬 Motor Narrativo</a><span class="sep">|</span><span class="clubpro"><a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a><span class="sep">-</span><a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a></span><div class="links"><a class="sec" href="#guia">Guía</a><span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span><button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button><a class="btn" href="https://github.com/linnoff88-dev/motor-videos-narrativos">GitHub</a></div></div></nav>
-<header class="hero" id="top"><div class="glow"></div><div class="wrap"><div><span class="chip">Python · local · versión 1.0.0</span><h1>Un tema. Un plan.<br><span class="amb">Muchas narrativas.</span></h1><p class="lead">Organiza la dirección de tu próximo vídeo con escenas, tiempos y prompts listos para desarrollar.</p><div class="cta"><a class="btn" href="#guia">Empezar la guía</a><a class="btn ghost" href="https://github.com/linnoff88-dev/motor-videos-narrativos">Ver los archivos</a></div></div><figure><img src="../assets/banner-es.jpg" alt="Planificación de vídeos narrativos"></figure></div></header>
+<nav><div class="wrap"><a class="brand" href="#top">🎬 Motor Narrativo</a><span class="sep">|</span><span class="clubpro"><a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a><span class="sep">-</span><a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a></span><div class="links"><a class="sec" href="#guia">Guía</a><span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span><button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button><a class="btn" href="https://github.com/linnoff88-dev/arckhe-motor-videos-narrativos">GitHub</a></div></div></nav>
+<header class="hero" id="top"><div class="glow"></div><div class="wrap"><div><span class="chip">Python · local · versión 1.0.0</span><h1>Un tema. Un plan.<br><span class="amb">Muchas narrativas.</span></h1><p class="lead">Organiza la dirección de tu próximo vídeo con escenas, tiempos y prompts listos para desarrollar.</p><div class="cta"><a class="btn" href="#guia">Empezar la guía</a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-motor-videos-narrativos">Ver los archivos</a></div></div><figure><img src="../assets/../capa/capa.png" alt="Planificación de vídeos narrativos"></figure></div></header>
 <section id="resumo" class="resumo"><div class="wrap"><span class="chip">En resumen</span><p>Una herramienta en Python para quienes planifican vídeos educativos y narrativos. A partir de un tema, organiza las escenas, los tiempos previstos y las indicaciones de imagen, voz y música en dos archivos. El historial local ayuda a variar las elecciones entre proyectos. Basta con tener Python 3.9 o superior: la creación del plan funciona sin conexión y sin clave de API. El guion final, el audio y el vídeo se producen después, con otras herramientas.</p></div></section>
-<section id="oque"><div class="wrap"><span class="chip">Qué es</span><h2>La dirección antes de la producción</h2><p class="sub">El motor entrega un documento de planificación. Tú revisas la narrativa y eliges cómo producir cada escena.</p><figure style="margin:0 0 26px"><img src="../assets/banner-grade-es.jpg" alt="Estructura del plan narrativo" loading="lazy" style="width:100%;border-radius:16px"></figure><div class="grid g3"><div class="card"><h3>6 estructuras narrativas</h3><p>Origen y legado, mito y revelación, problema y solución, cronología inversa, lugares y objeto testigo.</p></div><div class="card"><h3>7 lenguajes visuales</h3><p>Uno principal y dos de apoyo, con indicaciones para la cámara, las transiciones, el texto y el sonido.</p></div><div class="card"><h3>Memoria local</h3><p>El historial evita algunas elecciones recientes. Cuando se agotan las opciones, el motor puede repetirlas.</p></div></div></div></section>
+<section id="oque"><div class="wrap"><span class="chip">Qué es</span><h2>La dirección antes de la producción</h2><p class="sub">El motor entrega un documento de planificación. Tú revisas la narrativa y eliges cómo producir cada escena.</p><figure style="margin:0 0 26px"><img src="../assets/../capa/capa.png" alt="Estructura del plan narrativo" loading="lazy" style="width:100%;border-radius:16px"></figure><div class="grid g3"><div class="card"><h3>6 estructuras narrativas</h3><p>Origen y legado, mito y revelación, problema y solución, cronología inversa, lugares y objeto testigo.</p></div><div class="card"><h3>7 lenguajes visuales</h3><p>Uno principal y dos de apoyo, con indicaciones para la cámara, las transiciones, el texto y el sonido.</p></div><div class="card"><h3>Memoria local</h3><p>El historial evita algunas elecciones recientes. Cuando se agotan las opciones, el motor puede repetirlas.</p></div></div></div></section>
 <section id="fluxo"><div class="wrap"><span class="chip">Cómo funciona</span><h2>Del tema al paquete de prompts</h2><p class="sub">Las elecciones se sortean entre las opciones configuradas, teniendo en cuenta el historial. El motor no investiga el tema ni evalúa automáticamente si cada elección encaja con él.</p><div class="flow"><span>Tema + duración</span><span class="arr">→</span><span>Configuración + historial</span><span class="arr">→</span><span>Plan JSON</span><span class="arr">→</span><span>Prompts Markdown</span></div></div></section>
 <section id="pre"><div class="wrap"><span class="chip">Requisitos previos</span><h2>Python y los archivos del proyecto</h2><p class="sub">No requiere instalar paquetes. Git permite descargar el repositorio; también puedes descargar el ZIP desde GitHub.</p><pre>python3 --version</pre></div></section>
 <section id="guia"><div class="wrap"><span class="chip">Guía de uso</span><h2>Tu primer plan en cuatro pasos</h2><p class="sub">Los siguientes comandos usan ejemplos en portugués. La interfaz del motor y los textos generados permanecen en pt-BR.</p>
-<div class="step"><div class="b">1</div><div><h3>Descarga el proyecto</h3><p>Abre el terminal en la carpeta donde quieras guardar los archivos.</p><pre>git clone https://github.com/linnoff88-dev/motor-videos-narrativos.git
+<div class="step"><div class="b">1</div><div><h3>Descarga el proyecto</h3><p>Abre el terminal en la carpeta donde quieras guardar los archivos.</p><pre>git clone https://github.com/linnoff88-dev/arckhe-motor-videos-narrativos.git
 cd motor-videos-narrativos
 python3 motor_video.py --help</pre></div></div>
 <div class="step"><div class="b">2</div><div><h3>Elige el tema y la duración</h3><p>La duración admitida va de 20 a 600 segundos. Hay formatos vertical, cuadrado y horizontal.</p><pre>python3 motor_video.py   --tema "Como o café chegou ao Brasil"   --duracao 60 --formato 9:16   --objetivo "educar e gerar curiosidade"   --publico "público geral"   --cta "Comente o que você descobriu"</pre></div></div>
@@ -118,7 +119,7 @@ python3 motor_video.py --help</pre></div></div>
 <div class="step"><div class="b">4</div><div><h3>Revisa y produce</h3><p>Completa los espacios del texto hablado, comprueba los hechos y revisa las decisiones de dirección. Después produce la narración y mide su duración para ajustar las escenas. Las imágenes, la música, los subtítulos, el montaje y la exportación del MP4 son etapas externas al motor.</p><pre>python3 -m json.tool jobs/meu-plano/plano.json</pre></div></div></div></section>
 <section id="exemplos"><div class="wrap"><span class="chip">Ejemplos incluidos</span><h2>Dos temas, dos direcciones</h2><p class="sub">Son planes de producción, sin guion final ni vídeo renderizado. Los materiales originales están en portugués.</p><div class="grid g2"><div class="card"><h3>Cómo llegó el café a Brasil</h3><p>Cronología inversa y collage multimedia.</p><p><a href="../../exemplos/demo_cafe/plano.json">Plan JSON</a> · <a href="https://github.com/linnoff88-dev/arckhe-motor-videos-narrativos/blob/main/exemplos/demo_cafe/prompt_pack.md">Paquete de prompts</a></p></div><div class="card"><h3>Ciudades antiguas y ríos</h3><p>Objeto testigo y B-roll cARCKHÉtográfico.</p><p><a href="../../exemplos/demo_rios/plano.json">Plan JSON</a> · <a href="https://github.com/linnoff88-dev/arckhe-motor-videos-narrativos/blob/main/exemplos/demo_rios/prompt_pack.md">Paquete de prompts</a></p></div></div><p><a href="https://github.com/linnoff88-dev/arckhe-motor-videos-narrativos/blob/main/reference_analysis.md">Leer el ADN audiovisual de la referencia</a> · <a href="https://github.com/linnoff88-dev/arckhe-motor-videos-narrativos/blob/main/docs/proposta-original.md">Leer la propuesta original</a></p></div></section>
 <section id="roadmap"><div class="wrap"><span class="chip">Estado del proyecto</span><h2>Qué existe ya y qué viene después</h2><div class="phase"><div class="tag">Disponible</div><div class="d"><strong>Planificación local</strong><span>CLI, configuración, historial, planes y prompts. Modifica engine_config.json para personalizar los catálogos, conservando la estructura de las listas.</span></div></div><div class="phase"><div class="tag">Manual</div><div class="d"><strong>Producción audiovisual</strong><span>Investigación, guion, síntesis de voz, generación de imágenes, música, edición y validación del vídeo final. Los nombres de voz del plan son referencias de configuración, no integraciones activas.</span></div></div><p class="mut">Los documentos originales, en portugués, describen el flujo deseado y las mediciones comunicadas de la referencia. No demuestran que este script haya renderizado vídeos. El archivo multimedia de referencia no forma parte del paquete recibido.</p></div></section>
-<footer><div class="wrap"><span class="pill">Python 3.9+</span><span class="pill">JSON</span><span class="pill">Markdown</span><p>Motor de Vídeos Narrativos · <a href="https://github.com/linnoff88-dev/motor-videos-narrativos">Código y ejemplos</a> · <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p></div></footer>
+<footer><div class="wrap"><span class="pill">Python 3.9+</span><span class="pill">JSON</span><span class="pill">Markdown</span><p>Motor de Vídeos Narrativos · <a href="https://github.com/linnoff88-dev/arckhe-motor-videos-narrativos">Código y ejemplos</a> · <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p></div></footer>
 <script>
   (function(){
     var KEY='motor-videos-narrativos-theme'; // troque motor-videos-narrativos pelo nome do projeto
