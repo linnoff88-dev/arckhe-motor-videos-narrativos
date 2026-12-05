@@ -2,7 +2,7 @@
 
 **[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
 
-[![Narrative Video Engine](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-motor-videos-narrativos/guia/en/)
+[![Narrative Video Engine](https://linnoff88-dev.github.io/arckhe-motor-videos-narrativos/guia/)](https://linnoff88-dev.github.io/arckhe-motor-videos-narrativos/guia/en/)
 
 ## What it is
 
